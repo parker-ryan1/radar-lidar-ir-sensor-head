@@ -1,0 +1,14 @@
+partdown 3
+part "Radar clamp" {
+  material "Standard resin" (density: 1150 kg/m3)
+  color "#2f7f86"
+  made by print(process: "MSLA resin")
+  param thick = 4 mm in 3..5 mm "Thickness"
+  // The straight side covers only 1.2 mm of the board's long edge
+  sketch plan on xy { bar = rect(53 mm, 9.3 mm, center: [0, -0.55 mm], corner: 1 mm) }
+  bar = extrude(plan, thick)
+  screws = hole(bar.top, at: [[-22.5 mm, 0], [22.5 mm, 0]], d: 2.8 mm)
+  soft_edge = chamfer(edges(bar.top, bar.sides), 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame heads = axis(screws, at: bar.top)
+}

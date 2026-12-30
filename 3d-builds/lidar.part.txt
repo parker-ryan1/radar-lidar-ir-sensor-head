@@ -1,0 +1,36 @@
+partdown 3
+part "LD19 lidar" {
+  bought
+  designation "LDROBOT LD19 360 degree lidar"
+  mass 47 g
+  color "#1b1d20"
+  // The single lug faces the front
+  let lugs = [[0, -23.4 mm], [-23.4 mm, 8.52 mm], [23.4 mm, 8.52 mm]]
+  sketch lug_plan on xy {
+    ears = repeat(circle(r: 3.6 mm), at: lugs)
+    n = rect(7.2 mm, 8 mm, center: [0, -19.4 mm])
+    w = rect(46.8 mm, 7.2 mm, center: [0, 8.52 mm])
+    foot = ears + n + w
+  }
+  foot = extrude(lug_plan, 3.5 mm)
+  sketch body_plan on xy { body = rect(38.59 mm, 38.59 mm, corner: 5 mm) }
+  body = extrude(body_plan, 22.2 mm, draft: 1 deg)
+  screws = hole(foot.top.near([0, -23.4 mm, 3.5 mm]), at: lugs, d: 2.5 mm, counterbore_d: 4.46 mm, counterbore_depth: 2 mm)
+  sketch dome_plan on body.top { dome = circle(d: 35.29 mm) }
+  dome = extrude(dome_plan, 12.6 mm, draft: 1 deg)
+  dome_edge = fillet(edges(dome.top, dome.sides), 1 mm)
+  color dome "#0b0c10"
+  // Mark on the lid, as on the real one
+  sketch mark_plan on dome.top { mark = polygon([[-15 mm, 0], [-12.5 mm, 1.5 mm], [-12.5 mm, -1.5 mm]]) }
+  mark = cut(mark_plan, depth: 0.2 mm)
+  color mark.floor "#8b9098"
+  sketch cover_plan on body.top { c = repeat(circle(d: 3.4 mm), at: grid(center: [0, 0], count: [2, 2], step: [29.6 mm, 29.6 mm])) }
+  cover_screws = extrude(cover_plan, 0.3 mm)
+  color cover_screws "#777c84"
+  // rough: the cable socket's place is read off the maker's picture
+  sketch socket_plan on xz(-17.5 mm) { socket = rect(9 mm, 3.8 mm, center: [0, 5.3 mm]) }
+  socket = extrude(socket_plan, 1.9 mm, down: true)
+  color socket "#efe9da"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame heads = axis(screws, at: foot.top.near([0, -23.4 mm, 3.5 mm]))
+}

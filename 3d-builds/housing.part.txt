@@ -1,0 +1,140 @@
+partdown 3
+part "Housing" {
+  material "Standard resin" (density: 1150 kg/m3)
+  color "#e6e2d8"
+  made by print(process: "MSLA resin")
+  or made by print(process: "SLS"), material "PA12"
+
+  param width = 110 mm in 108..130 mm "Width"
+  param depth = 70 mm in 70..90 mm "Depth"
+  param height = 48 mm in 48..60 mm "Height above the base"
+  param wall = 3 mm in 2.4..4 mm "Side and back walls"
+  // why: 3.6 mm is about half a 24 GHz wavelength inside resin, which should let the radar through with least reflection
+  param window_t = 3.6 mm in 3..4.2 mm "Radar window thickness"
+  // why: 12.4 mm is one wavelength in air, the gap that the radar's maker recommends
+  param radar_gap = 12.4 mm in 11.2..13.6 mm "Gap from radar to window"
+  let base_t = 4 mm
+  let top_z = base_t + height
+  let ceiling = top_z - 3.2 mm
+  let front_y = -depth / 2
+  let inner_y = front_y + window_t
+  let mid_z = 28 mm
+  let radar_x = -14 mm
+  let radar_y = inner_y + radar_gap
+  let ir_x = 31 mm
+  let ir_y = front_y + 10 mm
+  let sx = width / 2 - 9 mm
+  let sy = depth / 2 - 7.7 mm
+  let lidar_y = -2 mm
+  let lidar_screws = [[0, lidar_y - 23.4 mm], [-23.4 mm, lidar_y + 8.52 mm], [23.4 mm, lidar_y + 8.52 mm]]
+  let usb_y = 8.5 mm
+
+  // The outer shape
+  sketch outer_plan on xy(base_t) { outline = rect(width, depth, corner: 12 mm) }
+  body = extrude(outer_plan, height)
+  // Soft top edge
+  top_edge = fillet(edges(body.top, body.sides), 5 mm)
+  // The hollow, open below, with an even wall across the whole front
+  sketch hollow_plan on xy(ceiling) {
+    hollow = rect(width - 2 * wall, depth - wall - window_t, center: [0, (window_t - wall) / 2], corner: 9 mm)
+  }
+  hollow = cut(hollow_plan, depth: height)
+
+  // Fine line that marks the radar window
+  sketch window_line_plan on body.front {
+    o = rect(56 mm, 32 mm, center: [radar_x, mid_z], corner: 6 mm)
+    i = rect(54.4 mm, 30.4 mm, center: [radar_x, mid_z], corner: 5.2 mm)
+    line_ring = o - i
+  }
+  window_line = cut(window_line_plan, depth: 0.6 mm)
+
+  // Four blocks that hold the radar at its distance, each overlapping only the board's corners
+  sketch radar_block_plan on xz(-radar_y) {
+    blocks = repeat(rect(8 mm, 9.1 mm), at: [[radar_x - 22.5 mm, mid_z - 11.05 mm], [radar_x + 22.5 mm, mid_z - 11.05 mm], [radar_x - 22.5 mm, mid_z + 11.05 mm], [radar_x + 22.5 mm, mid_z + 11.05 mm]])
+  }
+  radar_blocks = extrude(radar_block_plan, radar_gap + 0.5 mm)
+  // Shoulders that stop the board sliding sideways
+  sketch radar_stop_plan on xz(-radar_y - 1 mm) {
+    all = repeat(rect(8 mm, 9.1 mm), at: [[radar_x - 22.5 mm, mid_z - 11.05 mm], [radar_x + 22.5 mm, mid_z - 11.05 mm], [radar_x - 22.5 mm, mid_z + 11.05 mm], [radar_x + 22.5 mm, mid_z + 11.05 mm]])
+    board = rect(44.5 mm, 15.5 mm, center: [radar_x, mid_z])
+    stops = all - board
+  }
+  radar_stops = extrude(radar_stop_plan, 1.2 mm)
+  // Clamp screws for the radar
+  // why: drawn from inside the blocks toward the back, so that they don't go through the back wall
+  sketch radar_screw_plan on xz(-radar_y + 7.5 mm) {
+    bores = repeat(circle(d: 2.8 mm), at: grid(center: [radar_x, mid_z], count: [2, 2], step: [45 mm, 23 mm]))
+  }
+  radar_screws = cut(radar_screw_plan, depth: 8.6 mm)
+  // Pockets for their M2.5 nuts, loaded from between the blocks
+  sketch radar_nut_plan on xz(-radar_y + 3.5 mm) {
+    pockets = repeat(rect(8 mm, 5.2 mm), at: [[radar_x - 21.4 mm, mid_z - 11.5 mm], [radar_x + 21.4 mm, mid_z - 11.5 mm], [radar_x - 21.4 mm, mid_z + 11.5 mm], [radar_x + 21.4 mm, mid_z + 11.5 mm]])
+  }
+  radar_nuts = cut(radar_nut_plan, depth: 2.3 mm)
+
+  // Four posts for the thermal camera board
+  sketch ir_post_plan on xz(-ir_y) {
+    posts = repeat(rect(6.5 mm, 6.8 mm), at: [[ir_x - 10.16 mm, mid_z - 5.95 mm], [ir_x + 10.16 mm, mid_z - 5.95 mm], [ir_x - 10.16 mm, mid_z + 5.95 mm], [ir_x + 10.16 mm, mid_z + 5.95 mm]])
+  }
+  ir_posts = extrude(ir_post_plan, 10 mm - window_t + 0.5 mm)
+  sketch ir_screw_plan on xz(-ir_y + 5.8 mm) {
+    bores = repeat(circle(d: 2.2 mm), at: grid(center: [ir_x, mid_z], count: [2, 2], step: [20.32 mm, 12.7 mm]))
+  }
+  ir_screws = cut(ir_screw_plan, depth: 5.9 mm)
+  // Pockets for their M2 nuts, loaded from above and below
+  sketch ir_nut_plan on xz(-ir_y + 3.9 mm) {
+    pockets = repeat(rect(4.2 mm, 6 mm), at: [[ir_x - 10.16 mm, mid_z - 6.95 mm], [ir_x + 10.16 mm, mid_z - 6.95 mm], [ir_x - 10.16 mm, mid_z + 6.95 mm], [ir_x + 10.16 mm, mid_z + 6.95 mm]])
+  }
+  ir_nuts = cut(ir_nut_plan, depth: 1.9 mm)
+  // Flared port, open because resin blocks thermal infrared, and wide enough for the 110 degree lens
+  ir_port = hole(body.front, at: [ir_x, mid_z], d: 10 mm, depth: window_t + 1 mm, countersink_d: 19.6 mm, countersink_angle: 120 deg)
+
+  // Corner posts that the base screws into
+  sketch corner_plan on xy(base_t) {
+    squares = repeat(rect(11 mm, 9 mm), at: [[-width / 2 + 8 mm, sy + 0.7 mm], [width / 2 - 8 mm, sy + 0.7 mm], [-width / 2 + 8 mm, -sy - 0.7 mm], [width / 2 - 8 mm, -sy - 0.7 mm]])
+    limit = rect(width - 2 mm, depth - 2 mm, corner: 11 mm)
+    posts = squares & limit
+  }
+  corner_posts = extrude(corner_plan, 8 mm)
+  frame under = place(origin: [0, 0, base_t], z: [0, 0, -1], x: [1, 0, 0])
+  base_screws = hole(under, at: [[-sx, -sy], [sx, -sy], [-sx, sy], [sx, sy]], d: 2.8 mm, depth: 7 mm)
+  // Pockets for their M2.5 nuts, loaded from the middle
+  sketch base_nut_plan on xy(base_t + 5.3 mm) {
+    pockets = repeat(rect(5.2 mm, 10 mm), at: [[-sx, -sy + 2.1 mm], [sx, -sy + 2.1 mm], [-sx, sy - 2.1 mm], [sx, sy - 2.1 mm]])
+  }
+  base_nuts = cut(base_nut_plan, depth: 2.3 mm)
+
+  // Lidar screws, with pockets under the roof for M2 nuts
+  lidar_holes = hole(body.top, at: lidar_screws, d: 2.2 mm, depth: 4 mm)
+  sketch lidar_nut_plan on xy(ceiling + 1.2 mm) { hexes = repeat(ngon(6, across: 4.2 mm), at: lidar_screws) }
+  lidar_nuts = cut(lidar_nut_plan, depth: 1.2 mm)
+  // The lidar's cable drops through here
+  sketch cable_plan on body.top { cable = rect(14 mm, 7 mm, center: [0, 25.5 mm], corner: 3 mm) }
+  cable_slot = cut(cable_plan, depth: 4 mm)
+
+  // Opening for either USB plug
+  sketch usb_plan on body.right { usb = rect(26 mm, 11 mm, center: [usb_y, 29.2 mm], corner: 4 mm) }
+  usb_slot = cut(usb_plan, depth: wall + 1 mm)
+  usb_edge = chamfer(edges(body.right, usb_slot.walls), 0.8 mm)
+  // Cooling slots
+  // why: spaced so that a hex key passes straight through them to the radar and thermal camera screws
+  sketch vent_plan on body.back { vents = repeat(slot(from: [0, mid_z - 11.5 mm], to: [0, mid_z + 11.5 mm], width: 3.4 mm), at: row(from: [-40.9 mm, 0], to: [36.5 mm, 0], count: 13)) }
+  vents = cut(vent_plan, depth: wall + 1 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame radar_seat = place(origin: [radar_x, radar_y, mid_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame clamp_low = place(origin: [radar_x, radar_y + 1.6 mm, mid_z - 11.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame clamp_high = place(origin: [radar_x, radar_y + 1.6 mm, mid_z + 11.5 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame ir_seat = place(origin: [ir_x, ir_y, mid_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame lidar_seat = place(origin: [0, lidar_y, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame radar_nut_1 = place(origin: [radar_x - 22.5 mm, radar_y - 1.35 mm, mid_z - 11.5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame ir_nut_1 = place(origin: [ir_x - 10.16 mm, ir_y - 2.15 mm, mid_z - 6.35 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame radar_nut_2 = place(origin: [radar_x - 22.5 mm, radar_y - 1.35 mm, mid_z + 11.5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame ir_nut_2 = place(origin: [ir_x - 10.16 mm, ir_y - 2.15 mm, mid_z + 6.35 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame radar_nut_3 = place(origin: [radar_x + 22.5 mm, radar_y - 1.35 mm, mid_z - 11.5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame ir_nut_3 = place(origin: [ir_x + 10.16 mm, ir_y - 2.15 mm, mid_z - 6.35 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame radar_nut_4 = place(origin: [radar_x + 22.5 mm, radar_y - 1.35 mm, mid_z + 11.5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame ir_nut_4 = place(origin: [ir_x + 10.16 mm, ir_y - 2.15 mm, mid_z + 6.35 mm], z: [0, -1, 0], x: [0, 0, 1])
+  frame base_nut_seats = axis(base_screws, at: corner_posts.bottom)
+  frame lidar_nut_seats = axis(lidar_holes, at: body.top)
+}

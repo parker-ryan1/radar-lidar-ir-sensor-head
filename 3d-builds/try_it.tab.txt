@@ -1,0 +1,1241 @@
+{
+ "title": "Try it",
+ "about": "Lidar rays, radar waves and heat cone react to a cat",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "living_room",
+ "camera": {
+  "from": [
+   "40 deg",
+   "12 deg"
+  ],
+  "at": [
+   "10 mm",
+   "-130 mm",
+   "110 mm"
+  ],
+  "span": "900 mm"
+ },
+ "props": {
+  "ray0": {
+   "on": "lidar",
+   "at": [
+    "-18.35 mm",
+    "-4.92 mm",
+    "27 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "195 deg"
+   ],
+   "opacity": 0.55,
+   "shapes": [
+    {
+     "box": [
+      "700 mm",
+      "1.4 mm",
+      "1.4 mm"
+     ],
+     "at": [
+      "350 mm",
+      0,
+      0
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "dot0": {
+   "on": "lidar",
+   "at": [
+    "-18.35 mm",
+    "-4.92 mm",
+    "37 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "11 mm",
+     "color": "#ff2418",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "ray1": {
+   "on": "lidar",
+   "at": [
+    "-16.45 mm",
+    "-9.50 mm",
+    "27 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "210 deg"
+   ],
+   "opacity": 0.55,
+   "shapes": [
+    {
+     "box": [
+      "700 mm",
+      "1.4 mm",
+      "1.4 mm"
+     ],
+     "at": [
+      "350 mm",
+      0,
+      0
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "dot1": {
+   "on": "lidar",
+   "at": [
+    "-16.45 mm",
+    "-9.50 mm",
+    "37 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "11 mm",
+     "color": "#ff2418",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "ray2": {
+   "on": "lidar",
+   "at": [
+    "-13.43 mm",
+    "-13.43 mm",
+    "27 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "225 deg"
+   ],
+   "opacity": 0.55,
+   "shapes": [
+    {
+     "box": [
+      "700 mm",
+      "1.4 mm",
+      "1.4 mm"
+     ],
+     "at": [
+      "350 mm",
+      0,
+      0
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "dot2": {
+   "on": "lidar",
+   "at": [
+    "-13.43 mm",
+    "-13.43 mm",
+    "37 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "11 mm",
+     "color": "#ff2418",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "ray3": {
+   "on": "lidar",
+   "at": [
+    "-9.50 mm",
+    "-16.45 mm",
+    "27 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "240 deg"
+   ],
+   "opacity": 0.55,
+   "shapes": [
+    {
+     "box": [
+      "700 mm",
+      "1.4 mm",
+      "1.4 mm"
+     ],
+     "at": [
+      "350 mm",
+      0,
+      0
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "dot3": {
+   "on": "lidar",
+   "at": [
+    "-9.50 mm",
+    "-16.45 mm",
+    "37 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "11 mm",
+     "color": "#ff2418",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "ray4": {
+   "on": "lidar",
+   "at": [
+    "-4.92 mm",
+    "-18.35 mm",
+    "27 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "255 deg"
+   ],
+   "opacity": 0.55,
+   "shapes": [
+    {
+     "box": [
+      "700 mm",
+      "1.4 mm",
+      "1.4 mm"
+     ],
+     "at": [
+      "350 mm",
+      0,
+      0
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "dot4": {
+   "on": "lidar",
+   "at": [
+    "-4.92 mm",
+    "-18.35 mm",
+    "37 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "11 mm",
+     "color": "#ff2418",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "ray5": {
+   "on": "lidar",
+   "at": [
+    "-0.00 mm",
+    "-19.00 mm",
+    "27 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "270 deg"
+   ],
+   "opacity": 0.55,
+   "shapes": [
+    {
+     "box": [
+      "700 mm",
+      "1.4 mm",
+      "1.4 mm"
+     ],
+     "at": [
+      "350 mm",
+      0,
+      0
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "dot5": {
+   "on": "lidar",
+   "at": [
+    "-0.00 mm",
+    "-19.00 mm",
+    "37 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "11 mm",
+     "color": "#ff2418",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "ray6": {
+   "on": "lidar",
+   "at": [
+    "4.92 mm",
+    "-18.35 mm",
+    "27 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "285 deg"
+   ],
+   "opacity": 0.55,
+   "shapes": [
+    {
+     "box": [
+      "700 mm",
+      "1.4 mm",
+      "1.4 mm"
+     ],
+     "at": [
+      "350 mm",
+      0,
+      0
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "dot6": {
+   "on": "lidar",
+   "at": [
+    "4.92 mm",
+    "-18.35 mm",
+    "37 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "11 mm",
+     "color": "#ff2418",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "ray7": {
+   "on": "lidar",
+   "at": [
+    "9.50 mm",
+    "-16.45 mm",
+    "27 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "300 deg"
+   ],
+   "opacity": 0.55,
+   "shapes": [
+    {
+     "box": [
+      "700 mm",
+      "1.4 mm",
+      "1.4 mm"
+     ],
+     "at": [
+      "350 mm",
+      0,
+      0
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "dot7": {
+   "on": "lidar",
+   "at": [
+    "9.50 mm",
+    "-16.45 mm",
+    "37 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "11 mm",
+     "color": "#ff2418",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "ray8": {
+   "on": "lidar",
+   "at": [
+    "13.43 mm",
+    "-13.43 mm",
+    "27 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "315 deg"
+   ],
+   "opacity": 0.55,
+   "shapes": [
+    {
+     "box": [
+      "700 mm",
+      "1.4 mm",
+      "1.4 mm"
+     ],
+     "at": [
+      "350 mm",
+      0,
+      0
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "dot8": {
+   "on": "lidar",
+   "at": [
+    "13.43 mm",
+    "-13.43 mm",
+    "37 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "11 mm",
+     "color": "#ff2418",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "ray9": {
+   "on": "lidar",
+   "at": [
+    "16.45 mm",
+    "-9.50 mm",
+    "27 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "330 deg"
+   ],
+   "opacity": 0.55,
+   "shapes": [
+    {
+     "box": [
+      "700 mm",
+      "1.4 mm",
+      "1.4 mm"
+     ],
+     "at": [
+      "350 mm",
+      0,
+      0
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "dot9": {
+   "on": "lidar",
+   "at": [
+    "16.45 mm",
+    "-9.50 mm",
+    "37 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "11 mm",
+     "color": "#ff2418",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "ray10": {
+   "on": "lidar",
+   "at": [
+    "18.35 mm",
+    "-4.92 mm",
+    "27 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "345 deg"
+   ],
+   "opacity": 0.55,
+   "shapes": [
+    {
+     "box": [
+      "700 mm",
+      "1.4 mm",
+      "1.4 mm"
+     ],
+     "at": [
+      "350 mm",
+      0,
+      0
+     ],
+     "color": "#ff3b30",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "dot10": {
+   "on": "lidar",
+   "at": [
+    "18.35 mm",
+    "-4.92 mm",
+    "37 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "11 mm",
+     "color": "#ff2418",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "radar_wave": {
+   "on": "housing",
+   "at": [
+    "housing.radar_x",
+    "housing.front_y - 2 mm",
+    "housing.mid_z + 12 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-49 mm",
+       "-34 mm",
+       0
+      ],
+      [
+       "-34 mm",
+       "-49 mm",
+       0
+      ],
+      [
+       "-16 mm",
+       "-58 mm",
+       0
+      ],
+      [
+       "0 mm",
+       "-60 mm",
+       0
+      ],
+      [
+       "16 mm",
+       "-58 mm",
+       0
+      ],
+      [
+       "34 mm",
+       "-49 mm",
+       0
+      ],
+      [
+       "49 mm",
+       "-34 mm",
+       0
+      ]
+     ],
+     "d": "3.5 mm",
+     "color": "#28c8ff",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-94 mm",
+       "-66 mm",
+       0
+      ],
+      [
+       "-66 mm",
+       "-94 mm",
+       0
+      ],
+      [
+       "-30 mm",
+       "-111 mm",
+       0
+      ],
+      [
+       "0 mm",
+       "-115 mm",
+       0
+      ],
+      [
+       "30 mm",
+       "-111 mm",
+       0
+      ],
+      [
+       "66 mm",
+       "-94 mm",
+       0
+      ],
+      [
+       "94 mm",
+       "-66 mm",
+       0
+      ]
+     ],
+     "d": "3.5 mm",
+     "color": "#28c8ff",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-139 mm",
+       "-98 mm",
+       0
+      ],
+      [
+       "-98 mm",
+       "-139 mm",
+       0
+      ],
+      [
+       "-44 mm",
+       "-164 mm",
+       0
+      ],
+      [
+       "0 mm",
+       "-170 mm",
+       0
+      ],
+      [
+       "44 mm",
+       "-164 mm",
+       0
+      ],
+      [
+       "98 mm",
+       "-139 mm",
+       0
+      ],
+      [
+       "139 mm",
+       "-98 mm",
+       0
+      ]
+     ],
+     "d": "3.5 mm",
+     "color": "#28c8ff",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "tube": [
+      [
+       "-184 mm",
+       "-129 mm",
+       0
+      ],
+      [
+       "-129 mm",
+       "-184 mm",
+       0
+      ],
+      [
+       "-58 mm",
+       "-217 mm",
+       0
+      ],
+      [
+       "0 mm",
+       "-225 mm",
+       0
+      ],
+      [
+       "58 mm",
+       "-217 mm",
+       0
+      ],
+      [
+       "129 mm",
+       "-184 mm",
+       0
+      ],
+      [
+       "184 mm",
+       "-129 mm",
+       0
+      ]
+     ],
+     "d": "3.5 mm",
+     "color": "#28c8ff",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "heat": {
+   "on": "housing",
+   "at": [
+    "housing.ir_x",
+    "housing.front_y - 2 mm",
+    "housing.mid_z"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    0
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "prism": [
+      [
+       0,
+       0
+      ],
+      [
+       "150 mm",
+       "210 mm"
+      ],
+      [
+       "-150 mm",
+       "210 mm"
+      ]
+     ],
+     "width": "16 mm",
+     "color": "#ff9a2e",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "bottle": {
+   "model": "water_bottle",
+   "at": [
+    "420 mm",
+    "-160 mm",
+    0
+   ]
+  }
+ },
+ "actors": {
+  "cat": {
+   "model": "cat",
+   "at": [
+    "-780 mm",
+    "-330 mm",
+    0
+   ],
+   "facing": 0
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "r0": {
+    "distance": [
+     "lidar",
+     "-18.35 mm",
+     "-4.92 mm",
+     "27 mm"
+    ],
+    "toward": [
+     -0.9659,
+     -0.2588,
+     0
+    ],
+    "reach": "700 mm"
+   },
+   "r1": {
+    "distance": [
+     "lidar",
+     "-16.45 mm",
+     "-9.50 mm",
+     "27 mm"
+    ],
+    "toward": [
+     -0.866,
+     -0.5,
+     0
+    ],
+    "reach": "700 mm"
+   },
+   "r2": {
+    "distance": [
+     "lidar",
+     "-13.43 mm",
+     "-13.43 mm",
+     "27 mm"
+    ],
+    "toward": [
+     -0.7071,
+     -0.7071,
+     0
+    ],
+    "reach": "700 mm"
+   },
+   "r3": {
+    "distance": [
+     "lidar",
+     "-9.50 mm",
+     "-16.45 mm",
+     "27 mm"
+    ],
+    "toward": [
+     -0.5,
+     -0.866,
+     0
+    ],
+    "reach": "700 mm"
+   },
+   "r4": {
+    "distance": [
+     "lidar",
+     "-4.92 mm",
+     "-18.35 mm",
+     "27 mm"
+    ],
+    "toward": [
+     -0.2588,
+     -0.9659,
+     0
+    ],
+    "reach": "700 mm"
+   },
+   "r5": {
+    "distance": [
+     "lidar",
+     "-0.00 mm",
+     "-19.00 mm",
+     "27 mm"
+    ],
+    "toward": [
+     -0.0,
+     -1.0,
+     0
+    ],
+    "reach": "700 mm"
+   },
+   "r6": {
+    "distance": [
+     "lidar",
+     "4.92 mm",
+     "-18.35 mm",
+     "27 mm"
+    ],
+    "toward": [
+     0.2588,
+     -0.9659,
+     0
+    ],
+    "reach": "700 mm"
+   },
+   "r7": {
+    "distance": [
+     "lidar",
+     "9.50 mm",
+     "-16.45 mm",
+     "27 mm"
+    ],
+    "toward": [
+     0.5,
+     -0.866,
+     0
+    ],
+    "reach": "700 mm"
+   },
+   "r8": {
+    "distance": [
+     "lidar",
+     "13.43 mm",
+     "-13.43 mm",
+     "27 mm"
+    ],
+    "toward": [
+     0.7071,
+     -0.7071,
+     0
+    ],
+    "reach": "700 mm"
+   },
+   "r9": {
+    "distance": [
+     "lidar",
+     "16.45 mm",
+     "-9.50 mm",
+     "27 mm"
+    ],
+    "toward": [
+     0.866,
+     -0.5,
+     0
+    ],
+    "reach": "700 mm"
+   },
+   "r10": {
+    "distance": [
+     "lidar",
+     "18.35 mm",
+     "-4.92 mm",
+     "27 mm"
+    ],
+    "toward": [
+     0.9659,
+     -0.2588,
+     0
+    ],
+    "reach": "700 mm"
+   },
+   "cat_at": {
+    "track": "cat",
+    "from": [
+     "housing",
+     0,
+     "housing.front_y",
+     "housing.mid_z"
+    ]
+   }
+  },
+  "loop": {
+   "nearest": "min(r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10)",
+   "ahead": "(cat_at.y < 0 mm) * (cat_at < 90 cm)",
+   "moving": "since(abs(rate(cat_at)) > 4 cm/s) < 1 s",
+   "radar_sees": "ahead * moving * (abs(cat_at.x) < -1.73 * cat_at.y)",
+   "warm": "ahead * (abs(cat_at.x) < -1.43 * cat_at.y) * (cat_at < 60 cm)"
+  },
+  "outputs": [
+   {
+    "change": "ray0",
+    "scale": [
+     "max(r0 / 700 mm, 0.01)",
+     1,
+     1
+    ]
+   },
+   {
+    "change": "dot0",
+    "shift": [
+     "r0 * -0.9659",
+     "r0 * -0.2588",
+     0
+    ],
+    "opacity": "if(r0 < 69 cm, 1, 0)"
+   },
+   {
+    "change": "ray1",
+    "scale": [
+     "max(r1 / 700 mm, 0.01)",
+     1,
+     1
+    ]
+   },
+   {
+    "change": "dot1",
+    "shift": [
+     "r1 * -0.866",
+     "r1 * -0.5",
+     0
+    ],
+    "opacity": "if(r1 < 69 cm, 1, 0)"
+   },
+   {
+    "change": "ray2",
+    "scale": [
+     "max(r2 / 700 mm, 0.01)",
+     1,
+     1
+    ]
+   },
+   {
+    "change": "dot2",
+    "shift": [
+     "r2 * -0.7071",
+     "r2 * -0.7071",
+     0
+    ],
+    "opacity": "if(r2 < 69 cm, 1, 0)"
+   },
+   {
+    "change": "ray3",
+    "scale": [
+     "max(r3 / 700 mm, 0.01)",
+     1,
+     1
+    ]
+   },
+   {
+    "change": "dot3",
+    "shift": [
+     "r3 * -0.5",
+     "r3 * -0.866",
+     0
+    ],
+    "opacity": "if(r3 < 69 cm, 1, 0)"
+   },
+   {
+    "change": "ray4",
+    "scale": [
+     "max(r4 / 700 mm, 0.01)",
+     1,
+     1
+    ]
+   },
+   {
+    "change": "dot4",
+    "shift": [
+     "r4 * -0.2588",
+     "r4 * -0.9659",
+     0
+    ],
+    "opacity": "if(r4 < 69 cm, 1, 0)"
+   },
+   {
+    "change": "ray5",
+    "scale": [
+     "max(r5 / 700 mm, 0.01)",
+     1,
+     1
+    ]
+   },
+   {
+    "change": "dot5",
+    "shift": [
+     "r5 * -0.0",
+     "r5 * -1.0",
+     0
+    ],
+    "opacity": "if(r5 < 69 cm, 1, 0)"
+   },
+   {
+    "change": "ray6",
+    "scale": [
+     "max(r6 / 700 mm, 0.01)",
+     1,
+     1
+    ]
+   },
+   {
+    "change": "dot6",
+    "shift": [
+     "r6 * 0.2588",
+     "r6 * -0.9659",
+     0
+    ],
+    "opacity": "if(r6 < 69 cm, 1, 0)"
+   },
+   {
+    "change": "ray7",
+    "scale": [
+     "max(r7 / 700 mm, 0.01)",
+     1,
+     1
+    ]
+   },
+   {
+    "change": "dot7",
+    "shift": [
+     "r7 * 0.5",
+     "r7 * -0.866",
+     0
+    ],
+    "opacity": "if(r7 < 69 cm, 1, 0)"
+   },
+   {
+    "change": "ray8",
+    "scale": [
+     "max(r8 / 700 mm, 0.01)",
+     1,
+     1
+    ]
+   },
+   {
+    "change": "dot8",
+    "shift": [
+     "r8 * 0.7071",
+     "r8 * -0.7071",
+     0
+    ],
+    "opacity": "if(r8 < 69 cm, 1, 0)"
+   },
+   {
+    "change": "ray9",
+    "scale": [
+     "max(r9 / 700 mm, 0.01)",
+     1,
+     1
+    ]
+   },
+   {
+    "change": "dot9",
+    "shift": [
+     "r9 * 0.866",
+     "r9 * -0.5",
+     0
+    ],
+    "opacity": "if(r9 < 69 cm, 1, 0)"
+   },
+   {
+    "change": "ray10",
+    "scale": [
+     "max(r10 / 700 mm, 0.01)",
+     1,
+     1
+    ]
+   },
+   {
+    "change": "dot10",
+    "shift": [
+     "r10 * 0.9659",
+     "r10 * -0.2588",
+     0
+    ],
+    "opacity": "if(r10 < 69 cm, 1, 0)"
+   },
+   {
+    "change": "radar_wave",
+    "opacity": "if(radar_sees, 0.95, 0)"
+   },
+   {
+    "change": "heat",
+    "opacity": "if(warm, 0.6, 0)"
+   }
+  ]
+ },
+ "readouts": [
+  {
+   "name": "Lidar: nearest thing",
+   "signal": "nearest",
+   "shownAs": "length (cm)"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "Spot the cat",
+   "duration": "10 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "40 mm <= housing.height <= 60 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "2.8 s",
+     "actor": "cat",
+     "to": [
+      "-20 mm",
+      "-330 mm",
+      0
+     ],
+     "facing": "90 deg",
+     "pose": "sit",
+     "button": "Send in the cat"
+    },
+    {
+     "t": "6.6 s",
+     "for": "2.8 s",
+     "actor": "cat",
+     "to": [
+      "780 mm",
+      "-330 mm",
+      0
+     ],
+     "facing": 0,
+     "button": "Send it off"
+    }
+   ]
+  },
+  {
+   "title": "Cold object",
+   "duration": "6 s",
+   "expect": [
+    "design stays upright",
+    "bottle on floor"
+   ],
+   "inputs": [
+    "40 mm <= housing.height <= 60 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.6 s",
+     "carry": "bottle",
+     "to": [
+      "-150 mm",
+      "-262 mm",
+      "1 mm"
+     ],
+     "button": "Set a bottle in front"
+    },
+    {
+     "t": "4 s",
+     "for": "1.4 s",
+     "carry": "bottle",
+     "to": [
+      "420 mm",
+      "-160 mm",
+      "1 mm"
+     ],
+     "button": "Take it away"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+partdown 3
+part "Base" {
+  material "Standard resin" (density: 1150 kg/m3)
+  color "#2f7f86"
+  made by print(process: "MSLA resin")
+  or made by print(process: "SLS"), material "PA12"
+
+  use housing = part("housing.part")
+  param board_lift = 22 mm in 20..26 mm "Room for wires under the controller"
+  let t = 4 mm
+  let usb_y = 8.5 mm
+
+  // The floor
+  sketch plan on xy { outline = rect(housing.width, housing.depth, corner: 12 mm) }
+  plate = extrude(plan, t)
+  // Two pedestals between the controller's pin rows
+  sketch stand_plan on plate.top {
+    inner = rect(26 mm, 18 mm, center: [-10.5 mm, usb_y], corner: 2 mm)
+    outer = rect(14 mm, 18 mm, center: [35 mm, usb_y], corner: 2 mm)
+  }
+  stands = extrude(stand_plan, board_lift)
+  // Stop that takes the push when a USB plug goes in
+  sketch stop_plan on xy(t + board_lift - 1 mm) { stop = rect(3.8 mm, 14 mm, center: [-21.6 mm, usb_y]) }
+  plug_stop = extrude(stop_plan, 5 mm)
+  // Tunnels for the zip ties that hold a controller board of any size
+  sketch tie_plan on xz(40 mm) {
+    ties = repeat(rect(6 mm, 2.5 mm), at: [[-5 mm, t + board_lift - 5 mm], [35 mm, t + board_lift - 5 mm]])
+  }
+  ties = cut(tie_plan, depth: 60 mm)
+  // Hollows that save resin and drain downward
+  sketch core_plan on plate.bottom {
+    a = rect(20 mm, 12 mm, center: [-10.5 mm, -usb_y], corner: 2 mm)
+    b = rect(8 mm, 12 mm, center: [35 mm, -usb_y], corner: 2 mm)
+  }
+  cores = cut(core_plan, depth: board_lift - 6 mm)
+
+  screws = hole(plate.bottom, at: [[-housing.sx, housing.sy], [housing.sx, housing.sy], [-housing.sx, -housing.sy], [housing.sx, -housing.sy]], d: 2.8 mm, counterbore_d: 5.6 mm, counterbore_depth: 2.6 mm)
+  // Recesses for stick-on rubber feet
+  feet = hole(plate.bottom, at: [[-34 mm, 26 mm], [34 mm, 26 mm], [-34 mm, -26 mm], [34 mm, -26 mm]], d: 10.5 mm, depth: 0.8 mm)
+  // Shadow line under the housing
+  shadow_line = chamfer(edges(plate.top, plate.sides), 1 mm)
+  floor_edge = chamfer(edges(plate.bottom, plate.sides), 0.6 mm)
+
+  frame origin_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [16 mm, usb_y, t + board_lift], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: plate.bottom)
+  frame foot_seats = axis(feet, at: plate.bottom)
+}

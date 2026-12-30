@@ -1,0 +1,694 @@
+{
+ "title": "Build it",
+ "about": "Print, wire and bolt it together",
+ "show": "build",
+ "format": "4.160",
+ "inputs": [
+  "108 mm <= housing.width <= 130 mm",
+  "70 mm <= housing.depth <= 90 mm",
+  "48 mm <= housing.height <= 60 mm",
+  "22 mm <= base.board_lift <= 26 mm",
+  "3.4 mm <= housing.window_t <= 3.8 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material}, plain, with no metal or carbon filler",
+   "parts": [
+    "housing.part",
+    "base.part",
+    "clamp.part"
+   ],
+   "note": "About {parts.mass as mass} in the parts, plus supports and what clings when you wash. Metal or carbon in the resin would block the radar.",
+   "inputs": [
+    "material = Standard resin"
+   ]
+  },
+  {
+   "name": "Isopropyl alcohol, 95% or stronger, or your resin's own cleaner",
+   "note": "To wash the prints"
+  },
+  {
+   "name": "Nitrile gloves and safety glasses",
+   "note": "For handling uncured resin"
+  },
+  {
+   "name": "STEMMA QT / Qwiic to female jumper cable, 4-wire, 150 mm",
+   "note": "For the thermal camera",
+   "count": 1
+  },
+  {
+   "name": "Female-to-female jumper wires, 150 mm",
+   "note": "Cut in half to make the sockets that push on the controller's pins. A pack of 10 is plenty."
+  },
+  {
+   "name": "Heat-shrink tube, 2 mm and 3 mm",
+   "note": "A few short pieces for the wire joints"
+  },
+  {
+   "name": "Zip ties, 2.5 mm wide, 150 mm long",
+   "note": "To hold the controller",
+   "count": 2
+  },
+  {
+   "name": "Gel super glue",
+   "note": "One dot holds each nut in its pocket"
+  },
+  {
+   "name": "USB power supply, 5 V, 2 A, and a USB data cable",
+   "note": "Match the cable to the sockets on your controller",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "2 mm hex key (M2.5 screws)",
+  "1.5 mm hex key (M2 screws)",
+  "Tweezers",
+  "Soldering iron",
+  "Wire strippers",
+  "Flush cutters",
+  "Calipers",
+  "Multimeter"
+ ],
+ "before": [
+  {
+   "title": "Measure the boards you bought",
+   "note": "Do this before you print.\nController: must be no more than 70 × 28 mm. Its size here isn't confirmed by its maker.\nRadar: 44 × 15 mm.\nThermal camera holes: 20.32 × 12.70 mm apart, confirmed from Adafruit's board drawing.\nIf one differs, change the model first."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "housing.part",
+    "base.part",
+    "clamp.part"
+   ],
+   "inputs": [
+    "method = MSLA print"
+   ],
+   "steps": [
+    {
+     "title": "Print the parts in resin",
+     "note": "Print one housing, one base and two clamps.\nTilt the housing, with supports inside and on the back.\nKeep supports off the flat radar window at the front.\nWear gloves and glasses, and air the room.",
+     "do": "printer_3d"
+    },
+    {
+     "title": "Wash and clear the holes",
+     "note": "Wash until nothing feels slick.\nPush alcohol through every screw hole and nut pocket, since trapped resin will cure there.\nLet the parts dry fully.",
+     "do": "bath"
+    },
+    {
+     "title": "Cure, then remove supports",
+     "note": "Cure for the time on the resin's bottle.\nTry a nut in each pocket and a screw in each hole, and scrape out any that are tight.\nDon't paint the front: metallic paint blocks radar.",
+     "do": "uv_lamp"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Glue nuts into the roof and corners",
+   "note": "Lay the housing upside down.\nSet 3 M2 nuts in the roof and 4 M2.5 nuts in the corner posts.\nHold each with one dot of glue, off the threads.",
+   "moves": [
+    {
+     "on": "housing",
+     "up": "-z"
+    },
+    {
+     "add": "lidar_nuts",
+     "on": "housing",
+     "from": "-z"
+    },
+    {
+     "add": "base_nuts[0]",
+     "on": "housing",
+     "from": "-z",
+     "slide": [
+      0,
+      "-9 mm",
+      0
+     ]
+    },
+    {
+     "add": "base_nuts[1]",
+     "on": "housing",
+     "from": "-z",
+     "slide": [
+      0,
+      "-9 mm",
+      0
+     ]
+    },
+    {
+     "add": "base_nuts[2]",
+     "on": "housing",
+     "from": "-z",
+     "slide": [
+      0,
+      "9 mm",
+      0
+     ]
+    },
+    {
+     "add": "base_nuts[3]",
+     "on": "housing",
+     "from": "-z",
+     "slide": [
+      0,
+      "9 mm",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Slide in the front nuts",
+   "note": "Use tweezers.\n4 M2.5 nuts go in the big blocks, from between them.\n4 M2 nuts go in the small posts, from above and below.\nGlue as before, then let it set.",
+   "moves": [
+    {
+     "add": "radar_nut_1",
+     "on": "housing",
+     "from": "-z",
+     "slide": [
+      "10 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "radar_nut_2",
+     "on": "housing",
+     "from": "-z",
+     "slide": [
+      "10 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "radar_nut_3",
+     "on": "housing",
+     "from": "-z",
+     "slide": [
+      "-10 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "radar_nut_4",
+     "on": "housing",
+     "from": "-z",
+     "slide": [
+      "-10 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "thermal_nut_2",
+     "on": "housing",
+     "from": [
+      0,
+      1,
+      -0.9
+     ],
+     "slide": [
+      0,
+      0,
+      "10 mm"
+     ]
+    },
+    {
+     "add": "thermal_nut_4",
+     "on": "housing",
+     "from": [
+      0,
+      1,
+      -0.9
+     ],
+     "slide": [
+      0,
+      0,
+      "10 mm"
+     ]
+    },
+    {
+     "add": "thermal_nut_1",
+     "on": "housing",
+     "from": "-z"
+    },
+    {
+     "add": "thermal_nut_3",
+     "on": "housing",
+     "from": [
+      -1,
+      0,
+      -0.5
+     ],
+     "slide": [
+      0,
+      0,
+      "-5.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Clamp in the radar",
+   "note": "The gold antenna side faces the front window.\nPut the white socket on the thermal camera's side.\nPlug in its cable first.\nReach the screws with the 2 mm key, straight through the back slots.\nSnug the 4 M2.5 × {radar_screws_low.length / 1 mm:0} screws evenly, and stop if the board bends.",
+   "moves": [
+    {
+     "add": "radar",
+     "on": "housing",
+     "from": "-z",
+     "slide": [
+      0,
+      "14 mm",
+      0
+     ]
+    },
+    {
+     "add": "clamp_low",
+     "on": "radar",
+     "from": "-z",
+     "slide": [
+      0,
+      "14 mm",
+      0
+     ]
+    },
+    {
+     "add": "clamp_high",
+     "on": "radar",
+     "from": "-z",
+     "slide": [
+      0,
+      "14 mm",
+      0
+     ]
+    },
+    {
+     "add": "radar_screws_low",
+     "on": "clamp_low",
+     "from": "-z",
+     "slide": [
+      0,
+      "14 mm",
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "radar_screws_high",
+     "on": "clamp_high",
+     "from": "-z",
+     "slide": [
+      0,
+      "14 mm",
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Screw in the thermal camera",
+   "note": "Plug its cable into the side nearer the radar.\nPoint the lens out of the round port, and don't touch it.\nReach through the back slots with the 1.5 mm key.\nSnug the 4 M2 × {thermal_screws.length / 1 mm:0} screws with two fingers.",
+   "moves": [
+    {
+     "add": "thermal",
+     "on": "housing",
+     "from": "-z",
+     "slide": [
+      0,
+      "12 mm",
+      0
+     ]
+    },
+    {
+     "add": "thermal_screws",
+     "on": "thermal",
+     "from": "-z",
+     "slide": [
+      0,
+      "12 mm",
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Mount the lidar on top",
+   "note": "Plug in its cable, then feed it down the slot behind.\nThe single lug goes to the front.\nSet the lidar's angle offset in the firmware when you test, since its zero mark won't face front.\nFit the 3 M2 × {lidar_screws.length / 1 mm:0} screws.",
+   "moves": [
+    {
+     "on": "housing",
+     "up": "+z"
+    },
+    {
+     "add": "lidar",
+     "on": "housing",
+     "from": "+z"
+    },
+    {
+     "add": "lidar_screws",
+     "on": "lidar",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Tie the controller to the base",
+   "note": "USB sockets face the opening on the right, seen from the front.\nPass a zip tie through each tunnel and over the board, clear of the buttons and the metal can.\nPull them snug, then trim.",
+   "show": [
+    "base"
+   ],
+   "moves": [
+    {
+     "add": "controller",
+     "on": "base",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Join the shared power wires",
+   "note": "With the USB unplugged, solder a jumper socket to each sensor wire, and cover it with heat-shrink.\nJoin the lidar and radar 5 V wires to one socket.\nJoin the lidar's GND and PWM wires to one socket."
+  },
+  {
+   "title": "Wire the lidar",
+   "note": "Go by the names, not the wire colors.\nP5V to 5V.\nTx to GPIO16.\nGND and PWM together to a G pin. PWM has to be grounded.",
+   "wires": [
+    {
+     "color": [
+      "red"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "lidar",
+      "2.25 mm",
+      "19.4 mm",
+      "5.3 mm"
+     ],
+     "to": [
+      "controller",
+      "24.13 mm",
+      "-11.43 mm",
+      "-8.5 mm"
+     ]
+    },
+    {
+     "color": [
+      "green"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "lidar",
+      "-2.25 mm",
+      "19.4 mm",
+      "5.3 mm"
+     ],
+     "to": [
+      "controller",
+      "-6.35 mm",
+      "-11.43 mm",
+      "-8.5 mm"
+     ]
+    },
+    {
+     "color": [
+      "black",
+      "#8b9098"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "lidar",
+      "0 mm",
+      "19.4 mm",
+      "5.3 mm"
+     ],
+     "to": [
+      "controller",
+      "26.67 mm",
+      "11.43 mm",
+      "-8.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the radar",
+   "note": "5V shares the lidar's 5V socket.\nGND to G.\nTx to GPIO18.\nRx to GPIO17.",
+   "wires": [
+    {
+     "color": [
+      "red"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "radar",
+      "21 mm",
+      "2.25 mm",
+      "-3.4 mm"
+     ],
+     "to": [
+      "controller",
+      "24.13 mm",
+      "-11.43 mm",
+      "-8.5 mm"
+     ]
+    },
+    {
+     "color": [
+      "blue"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "radar",
+      "21 mm",
+      "0.75 mm",
+      "-3.4 mm"
+     ],
+     "to": [
+      "controller",
+      "-3.81 mm",
+      "-11.43 mm",
+      "-8.5 mm"
+     ]
+    },
+    {
+     "color": [
+      "green"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "radar",
+      "21 mm",
+      "-0.75 mm",
+      "-3.4 mm"
+     ],
+     "to": [
+      "controller",
+      "-1.27 mm",
+      "-11.43 mm",
+      "-8.5 mm"
+     ]
+    },
+    {
+     "color": [
+      "black"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "radar",
+      "21 mm",
+      "-2.25 mm",
+      "-3.4 mm"
+     ],
+     "to": [
+      "controller",
+      "26.67 mm",
+      "-11.43 mm",
+      "-8.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the thermal camera",
+   "note": "Red to 3V3.\nBlack to G.\nBlue (SDA) to GPIO8.\nYellow (SCL) to GPIO9.\nCheck the colors against your cable.",
+   "wires": [
+    {
+     "color": [
+      "red"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "thermal",
+      "-12.4 mm",
+      "0.5 mm",
+      "-3 mm"
+     ],
+     "to": [
+      "controller",
+      "-26.67 mm",
+      "-11.43 mm",
+      "-8.5 mm"
+     ]
+    },
+    {
+     "color": [
+      "black"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "thermal",
+      "-12.4 mm",
+      "1.5 mm",
+      "-3 mm"
+     ],
+     "to": [
+      "controller",
+      "-26.67 mm",
+      "11.43 mm",
+      "-8.5 mm"
+     ]
+    },
+    {
+     "color": [
+      "blue"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "thermal",
+      "-12.4 mm",
+      "-0.5 mm",
+      "-3 mm"
+     ],
+     "to": [
+      "controller",
+      "1.27 mm",
+      "-11.43 mm",
+      "-8.5 mm"
+     ]
+    },
+    {
+     "color": [
+      "yellow"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "thermal",
+      "-12.4 mm",
+      "-1.5 mm",
+      "-3 mm"
+     ],
+     "to": [
+      "controller",
+      "8.89 mm",
+      "-11.43 mm",
+      "-8.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Test it before you close it",
+   "note": "With the multimeter, check that 5V, 3V3 and G aren't shorted together.\nLoad the firmware through the USB socket marked UART.\nMeasure at least 4.5 V at the lidar's plug.\nCheck that all three sensors report. If anything gets hot, unplug it.",
+   "do": "laptop"
+  },
+  {
+   "title": "Close the base",
+   "note": "Tuck the wires clear of the radar's front and the USB opening.\nIf the controller touches a post, stop, loosen its ties and center it.\nFit the 4 M2.5 × {base_screws.length / 1 mm:0} screws from below.\nStop when snug, since resin cracks.",
+   "moves": [
+    {
+     "add": "base",
+     "on": "housing",
+     "from": "-z"
+    },
+    {
+     "add": "base_screws",
+     "on": "base",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Stick on the feet",
+   "note": "Wipe the recesses with alcohol, let them dry, and press on the 4 feet.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "-z"
+    },
+    {
+     "add": "feet",
+     "on": "base",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Place it and power it up",
+   "note": "Stand it level, with nothing around the lidar's black dome.\nThe radar reads best at 1.5 to 2 m high.\nKeep fans and curtains out of its view.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "+z"
+    }
+   ]
+  }
+ ]
+}

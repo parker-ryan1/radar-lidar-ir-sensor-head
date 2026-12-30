@@ -1,0 +1,29 @@
+partdown 3
+part "HLK-LD2450 radar" {
+  bought
+  designation "HLK-LD2450 24 GHz radar module"
+  mass 4 g
+  color "#1f4e79"
+  // The antenna side is z = 0, and faces up here
+  sketch plan on xy(-1.6 mm) {
+    pcb = rect(44 mm, 15 mm)
+    n1 = circle(d: 4 mm, center: [22 mm, -7.5 mm])
+    n2 = circle(d: 4 mm, center: [-22 mm, 7.5 mm])
+    board = pcb - n1 - n2
+  }
+  board = extrude(plan, 1.6 mm)
+  // rough: the antenna patches only show which side looks out
+  sketch patch_plan on board.top { patches = repeat(rect(3.2 mm, 3.2 mm), at: grid(center: [0, 0], count: [5, 2], step: [6.5 mm, 5.5 mm])) }
+  patches = extrude(patch_plan, 0.05 mm)
+  color patches.end "#d9b45b"
+  sketch socket_plan on board.bottom { socket = rect(5 mm, 9 mm, center: [18.5 mm, 0]) }
+  socket = extrude(socket_plan, 3.7 mm)
+  color socket "#efe9da"
+  sketch header_plan on board.bottom { header = rect(4 mm, 8 mm, center: [-17 mm, 1 mm]) }
+  header = extrude(header_plan, 2 mm)
+  color header "#26282b"
+  sketch pin_plan on header.end { pins = repeat(rect(0.5 mm, 0.5 mm), at: grid(center: [-17 mm, 1 mm], count: [2, 4], step: [2 mm, 2 mm])) }
+  pins = extrude(pin_plan, 4 mm)
+  color pins "#d9b45b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

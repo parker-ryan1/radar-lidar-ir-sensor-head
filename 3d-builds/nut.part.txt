@@ -1,0 +1,16 @@
+partdown 3
+part "Hex nut" {
+  bought
+  designation "ISO 4032 M{d:mm}"
+  material "304 stainless"
+  color "#a9adb3"
+  param d = 2.5 mm in 2..2.5 mm "Thread size"
+  let across = 2 * d
+  sketch plan on xy {
+    hex = ngon(6, across: across)
+    bore = circle(d: d)
+    nut = hex - bore
+  }
+  nut = extrude(plan, 0.8 * d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

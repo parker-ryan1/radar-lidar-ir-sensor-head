@@ -1,0 +1,25 @@
+partdown 3
+part "MLX90640 thermal camera" {
+  bought
+  designation "Adafruit 4469 MLX90640, 110 degree"
+  mass 3 g
+  color "#23272e"
+  // The lens side is z = 0
+  sketch plan on xy(-1.6 mm) { board = rect(25.4 mm, 17.78 mm, corner: 2 mm) }
+  board = extrude(plan, 1.6 mm)
+  holes = hole(board.top, at: grid(center: [0, 0], count: [2, 2], step: [20.32 mm, 12.7 mm]), d: 2.54 mm)
+  sketch can_plan on board.top { can = circle(d: 9.3 mm) }
+  can = extrude(can_plan, 1 mm)
+  sketch cap_plan on can.end { cap = circle(d: 8.2 mm) }
+  // rough: the lens height is worked out from the 10.5 mm overall thickness
+  cap = extrude(cap_plan, 5 mm)
+  color can + cap "#c9ccd1"
+  sketch lens_plan on cap.end { lens = circle(d: 4 mm) }
+  lens = cut(lens_plan, depth: 0.4 mm)
+  color lens.floor "#30343c"
+  sketch socket_plan on board.bottom { s = repeat(rect(4.2 mm, 6 mm), at: [[-10.3 mm, 0], [10.3 mm, 0]]) }
+  sockets = extrude(socket_plan, 2.9 mm)
+  color sockets "#efe9da"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame heads = axis(holes, at: board.bottom)
+}

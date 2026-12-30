@@ -1,0 +1,11 @@
+partdown 3
+part "Rubber foot" {
+  bought
+  designation "Stick-on rubber foot 10 x 3 mm"
+  mass 0.3 g
+  color "#3a3d42"
+  sketch plan on xy { disc = circle(d: 10 mm) }
+  disc = extrude(plan, 3 mm)
+  soft_edge = fillet(edges(disc.top, disc.sides), 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

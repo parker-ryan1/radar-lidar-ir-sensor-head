@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensor head viewer</title>
+<style>
+:root{color-scheme:dark;--page:#101010;--surface:#191919;--line:#383838;--ink:#efefef;--ink2:#9c9c9c;--lidar:#338ced;--radar:#e76624;--fused:#00a888}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+h1{font-size:16px;margin:0 auto 0 0;font-weight:600}
+h2{font-size:14px;margin:0 0 8px;font-weight:600}
+button,select{font:inherit;color:var(--ink);background:#262626;border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+button:hover{background:#303030}
+:focus-visible{outline:2px solid var(--lidar);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:16px;padding:16px;align-items:start}
+section{background:var(--surface);border-radius:8px;padding:16px}
+.side{display:grid;gap:16px}
+canvas{display:block;width:100%}
+#plot{aspect-ratio:1;max-height:calc(100vh - 170px)}
+#heat{aspect-ratio:32/24;border-radius:4px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--ink2);margin-top:8px}
+.legend svg{vertical-align:-2px;margin-right:6px}
+.scale{display:flex;align-items:center;gap:8px;color:var(--ink2);margin-top:8px;font-variant-numeric:tabular-nums}
+.scale i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#2b1a12,#7a3a18,#e76624,#ffd9c2)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:5px 4px;border-bottom:1px solid var(--line)}
+th{color:var(--ink2);font-weight:400}th:first-child,td:first-child{text-align:left}
+#tip{position:fixed;pointer-events:none;background:#000;border:1px solid var(--line);border-radius:4px;padding:4px 8px;display:none}
+#status{color:var(--ink2)}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+</style>
+<header>
+  <h1>Sensor head</h1>
+  <span id="status" role="status">Not connected</span>
+  <label>Range <select id="range"><option value="3000">3 m</option><option value="6000" selected>6 m</option><option value="12000">12 m</option></select></label>
+  <button id="demo">Run demo</button>
+  <button id="connect">Connect sensor head</button>
+</header>
+<main>
+  <section>
+    <h2>Seen from above</h2>
+    <canvas id="plot" aria-label="Top view of lidar points, radar targets and fused objects"></canvas>
+    <div class="legend">
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="3" fill="#338ced"/></svg>Lidar point</span>
+      <span><svg width="14" height="14"><path d="M7 1l6 6-6 6-6-6z" fill="none" stroke="#e76624" stroke-width="2"/></svg>Radar target</span>
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#00a888"/></svg>Fused object</span>
+    </div>
+  </section>
+  <div class="side">
+    <section>
+      <h2>Thermal image</h2>
+      <canvas id="heat" width="32" height="24" aria-label="Thermal image, 32 by 24 pixels"></canvas>
+      <div class="scale"><span id="lo">–</span><i></i><span id="hi">–</span></div>
+    </section>
+    <section>
+      <h2>Objects</h2>
+      <table><thead><tr><th>Bearing</th><th>Range</th><th>Speed</th><th>Temp</th><th>Lidar</th><th>Warm</th></tr></thead><tbody id="rows"></tbody></table>
+    </section>
+    <section>
+      <h2>Link health</h2>
+      <table><thead><tr><th>Sensor</th><th>Good</th><th>Errors</th></tr></thead><tbody id="health"></tbody></table>
+    </section>
+  </div>
+</main>
+<div id="tip"></div>
+<script>
+const $ = id => document.getElementById(id);
+const st = {L: null, R: [], F: [], T: null, S: null, hz: 0};
+let dirty = true, demo = null, port = null;
+
+function handle(line) {
+  let m; try { m = JSON.parse(line); } catch { return; }   // a cut-off first line is normal
+  if (m.k === 'L' && m.d?.length === 360) { st.L = m.d; st.hz = m.hz; }
+  else if (m.k === 'R') st.R = m.t;
+  else if (m.k === 'F') st.F = m.o;
+  else if (m.k === 'T' && m.d?.length === 768) st.T = m;
+  else if (m.k === 'S') st.S = m;
+  else return;
+  dirty = true;
+}
+
+// ---- Drawing. Sensor frame: x right, y forward, bearing clockwise from forward.
+const polar = (deg, mm) => [mm * Math.sin(deg * Math.PI / 180), mm * Math.cos(deg * Math.PI / 180)];
+function view() {
+  const c = $('plot'), r = c.getBoundingClientRect(), k = devicePixelRatio || 1;
+  if (c.width !== Math.round(r.width * k) || c.height !== Math.round(r.height * k)) { c.width = r.width * k; c.height = r.height * k; }
+  const R = +$('range').value, s = (Math.min(r.width, r.height) / 2 - 14) / R;
+  return {g: c.getContext('2d'), w: r.width, h: r.height, k, R, s, p: (x, y) => [r.width / 2 + x * s, r.height / 2 - y * s]};
+}
+function draw() {
+  const {g, w, h, k, R, s, p} = view(), [cx, cy] = p(0, 0);
+  g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h);
+  g.font = '12px system-ui'; g.lineWidth = 1; g.strokeStyle = '#2c2c2c';
+  const wedge = (half, fill) => { g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R * s, (-90 - half) * Math.PI / 180, (-90 + half) * Math.PI / 180); g.closePath(); g.fillStyle = fill; g.fill(); };
+  wedge(60, '#1f1f1f');                                       // radar's field of view
+  for (let i = 1; i <= 3; i++) {
+    const q = R * i / 3;
+    g.beginPath(); g.arc(cx, cy, q * s, 0, 7); g.stroke();
+    g.fillStyle = '#9c9c9c'; g.fillText(q / 1000 + ' m', cx + 4, cy + q * s - 4);
+  }
+  g.fillStyle = '#9c9c9c'; g.textAlign = 'center'; g.fillText('front', cx, cy - R * s + 14); g.textAlign = 'left';
+  g.fillStyle = '#efefef'; g.fillRect(cx - 4, cy - 4, 8, 8);
+  if (st.L) { g.fillStyle = '#338ced'; st.L.forEach((d, i) => { if (!d || d > R) return; const [x, y] = p(...polar(i, d)); g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill(); }); }
+  for (const [X, Y] of st.F) { const [x, y] = p(X, Y); g.beginPath(); g.arc(x, y, 8, 0, 7); g.fillStyle = '#00a888'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#191919'; g.stroke(); }
+  g.lineWidth = 2; g.strokeStyle = '#e76624';
+  for (const [X, Y] of st.R) { const [x, y] = p(X, Y); g.beginPath(); g.moveTo(x, y - 7); g.lineTo(x + 7, y); g.lineTo(x, y + 7); g.lineTo(x - 7, y); g.closePath(); g.stroke(); }
+  g.fillStyle = '#efefef';
+  for (const [X, Y, , T] of st.F) { const [x, y] = p(X, Y); g.fillText((Math.hypot(X, Y) / 1000).toFixed(2) + ' m' + (T == null ? '' : ', ' + T.toFixed(1) + ' °C'), x + 13, y + 4); }
+
+  if (st.T) {
+    const g2 = $('heat').getContext('2d'), im = g2.createImageData(32, 24), lo = st.T.lo * 10, span = Math.max(20, st.T.hi * 10 - lo);
+    st.T.d.forEach((v, i) => im.data.set([...ramp((v - lo) / span), 255], i * 4));
+    g2.putImageData(im, 0, 0);
+    $('lo').textContent = st.T.lo.toFixed(1) + ' °C'; $('hi').textContent = (st.T.lo + span / 10).toFixed(1) + ' °C';
+  }
+  const row = cells => '<tr>' + cells.map(c => `<td>${c}</td>`).join('') + '</tr>';
+  $('rows').innerHTML = st.F.map(([x, y, v, t, l, warm]) => row([Math.round(Math.atan2(x, y) * 180 / Math.PI) + '°',
+    (Math.hypot(x, y) / 1000).toFixed(2) + ' m', (+v) + ' cm/s', t == null ? '–' : (+t).toFixed(1) + ' °C', l ? 'yes' : 'no', warm ? 'yes' : 'no'])).join('')
+    || '<tr><td colspan="6">Nothing moving in view</td></tr>';
+  $('health').innerHTML = st.S ? ['lidar', 'radar', 'thermal'].map(n => row([n + (n === 'lidar' ? ` (${(+st.hz).toFixed(1)} Hz)` : ''), +st.S[n][0], +st.S[n][1]])).join('') : '<tr><td colspan="3">No data yet</td></tr>';
+}
+const stops = [[43, 26, 18], [122, 58, 24], [231, 102, 36], [255, 217, 194]];
+function ramp(t) { t = Math.min(2.999, Math.max(0, t * 3)); const i = t | 0, f = t - i; return stops[i].map((a, j) => a + (stops[i + 1][j] - a) * f); }
+(function loop() { if (dirty) { dirty = false; draw(); } requestAnimationFrame(loop); })();
+$('range').onchange = () => dirty = true; addEventListener('resize', () => dirty = true);
+
+// ---- Tooltips
+const tip = (e, text) => { const t = $('tip'); t.style.display = text ? 'block' : 'none'; t.textContent = text || ''; t.style.left = Math.min(innerWidth - 150, e.clientX + 14) + 'px'; t.style.top = e.clientY + 14 + 'px'; };
+$('heat').onmousemove = e => { const r = e.target.getBoundingClientRect(), i = ((e.clientY - r.top) / r.height * 24 | 0) * 32 + ((e.clientX - r.left) / r.width * 32 | 0); tip(e, st.T && st.T.d[i] != null ? (st.T.d[i] / 10).toFixed(1) + ' °C' : ''); };
+$('plot').onmousemove = e => {
+  const v = view(), r = e.target.getBoundingClientRect(), x = (e.clientX - r.left - v.w / 2) / v.s, y = (v.h / 2 - e.clientY + r.top) / v.s;
+  const b = (Math.round(Math.atan2(x, y) * 180 / Math.PI) + 360) % 360, d = st.L?.[b];
+  tip(e, `${b}°: ` + (d ? (d / 1000).toFixed(2) + ' m' : 'no lidar return'));
+};
+$('heat').onmouseleave = $('plot').onmouseleave = e => tip(e, '');
+
+// ---- Live link
+async function connect() {
+  if (port) { const p = port; port = null; try { await p.reader?.cancel(); } catch {} return; }
+  if (!navigator.serial) { $('status').textContent = 'This browser has no Web Serial. Use Chrome or Edge on a computer.'; return; }
+  try {
+    const p = await navigator.serial.requestPort(); await p.open({baudRate: 921600, bufferSize: 65536});
+    stopDemo(); port = p; $('status').textContent = 'Connected'; $('connect').textContent = 'Disconnect';
+    const dec = new TextDecoder(); let buf = '';
+    p.reader = p.readable.getReader();
+    try { for (;;) { const {value, done} = await p.reader.read(); if (done) break; buf += dec.decode(value, {stream: true}); const a = buf.split('\n'); buf = a.pop(); a.forEach(handle); if (buf.length > 20000) buf = ''; } }
+    finally { p.reader.releaseLock(); await p.close().catch(() => {}); }
+    $('status').textContent = 'Disconnected';
+  } catch (e) { $('status').textContent = e.name === 'NotFoundError' ? 'No port chosen' : 'Link lost: ' + e.message; }
+  port = null; $('connect').textContent = 'Connect sensor head';
+}
+
+// ---- Demo: a 6 x 5 m room with two people walking, sent through the same handle() as real data
+function stopDemo() { clearInterval(demo); demo = null; $('demo').textContent = 'Run demo'; }
+function startDemo() {
+  let n = 0; $('demo').textContent = 'Stop demo'; $('status').textContent = 'Demo: simulated data';
+  demo = setInterval(() => {
+    const t = n++ / 10, noise = a => (Math.random() - .5) * a;
+    const people = [[1300 * Math.sin(t * .5), 1900 + 500 * Math.cos(t * .35), 33], [-1500 + 700 * Math.cos(t * .3), 2700 + 300 * Math.sin(t * .6), 31.5]];
+    const old = [[1300 * Math.sin((t - .1) * .5), 1900 + 500 * Math.cos((t - .1) * .35)], [-1500 + 700 * Math.cos((t - .1) * .3), 2700 + 300 * Math.sin((t - .1) * .6)]];
+    const d = Array.from({length: 360}, (_, a) => {
+      const [sx, sy] = polar(a, 1);
+      let r = Math.min(3000 / Math.abs(sx || 1e-9), (sy > 0 ? 3500 : 1500) / Math.abs(sy || 1e-9));
+      for (const [x, y] of people) { const along = x * sx + y * sy, off = Math.abs(x * sy - y * sx); if (along > 0 && off < 200) r = Math.min(r, along - Math.sqrt(200 ** 2 - off ** 2)); }
+      return Math.round(r + noise(20));
+    });
+    handle(JSON.stringify({k: 'L', hz: 10, d}));
+    const tr = people.map(([x, y], i) => [Math.round(x + noise(120)), Math.round(y + noise(120)), Math.round((Math.hypot(x, y) - Math.hypot(...old[i])))]);
+    handle(JSON.stringify({k: 'R', t: tr}));
+    handle(JSON.stringify({k: 'F', o: people.map(([x, y, c], i) => [Math.round(x), Math.round(y), tr[i][2], c, 1, 1])}));
+    if (n % 3 === 1) {
+      const px = Array.from({length: 768}, (_, i) => {
+        const az = (i % 32 + .5) / 32 * 110 - 55, el = 35 - ((i / 32 | 0) + .5) / 24 * 70; let v = 21 + noise(.6);
+        for (const [x, y, c] of people) { const a = Math.atan2(x, y) * 57.3, r = Math.hypot(x, y), wd = 14000 / r, ht = 35000 / r; const q = ((az - a) / wd) ** 2 + (el / ht) ** 2; v = Math.max(v, 21 + (c - 21) * Math.exp(-q * q * .8)); }
+        return Math.round(v * 10);
+      });
+      handle(JSON.stringify({k: 'T', lo: Math.min(...px) / 10, hi: Math.max(...px) / 10, amb: 21, d: px}));
+    }
+    handle(JSON.stringify({k: 'S', lidar: [n * 37, 0], radar: [n, 0], thermal: [n / 3 | 0, 0]}));
+  }, 100);
+}
+$('connect').onclick = connect;
+$('demo').onclick = () => { if (demo) { stopDemo(); $('status').textContent = 'Demo stopped'; } else if (!port) startDemo(); };
+</script>
+</html>
